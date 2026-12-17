@@ -23,5 +23,7 @@ kinds `sl`/`tp` and a `text` field on `bos`.
 - Prices tick 0.25; times ET on winter dates (EST); chart readout shows ET + Thai.
 - localStorage keys prefixed `mysetup.`, always in try/catch; the site works without storage.
 - Dark terminal look, never violet; `prefers-reduced-motion` jumps instead of playing.
-- Private: real trade screenshots live in `assets/img/trades/`. Commit email is the GitHub no-reply. Never push
-  or publish without asking.
+- Public since 2026-12-17: repo github.com/cipeerapong-ctrl/my-setup, live on GitHub Pages
+  (https://cipeerapong-ctrl.github.io/my-setup/) from `master`. The owner chose public with the real trade
+  screenshots in `assets/img/trades/`; never add screenshots that show an account number or balance.
+  Commit email is the GitHub no-reply. Ask before every push.

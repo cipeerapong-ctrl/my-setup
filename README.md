@@ -36,5 +36,7 @@ tests/check.mjs    ตัวตรวจ
 2. เพิ่ม `TJR.lib.add({...})` ใน `assets/js/data/` ตามแบบ G1 ใน `go.js`
 3. ภาพไม้จริงใส่ `assets/img/trades/` แล้วรัน `node tests/check.mjs`
 
-## Deploy
-ยังไม่ deploy เป็นโปรเจกต์ส่วนตัว (repo ในเครื่อง) ถ้าจะเปิดบนมือถือ ทำ repo แบบ private แล้วค่อยคิดเรื่องโฮสต์ ภาพไม้จริงอยู่ในโปรเจกต์ด้วย
+## ออนไลน์
+- เว็บ: https://cipeerapong-ctrl.github.io/my-setup/ (GitHub Pages จาก branch `master` โฟลเดอร์ราก)
+- repo: https://github.com/cipeerapong-ctrl/my-setup (public ทั้งโค้ด ภาพไม้จริง และ `docs/system.md`)
+- แก้ไฟล์แล้ว commit + push ขึ้น `master` เว็บจะอัปเดตเองในราว 1 นาที ไฟล์ `.nojekyll` ทำให้ GitHub เสิร์ฟไฟล์ตามที่เป็น
