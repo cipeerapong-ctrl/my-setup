@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>คู่มือระบบ · My Setup</title>
+<meta name="description" content="คู่มือระบบเทรด TJR-M1 + bias ของผม: เช็กลิสต์ก่อนกด กฎ 5 ข้อ และ 5 ขั้นตั้งแต่ storyline ถึงจุดออก พร้อมกราฟทีละสเต็ป">
+<meta name="theme-color" content="#0d1014">
+<link rel="icon" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400..700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/app.css">
+<link rel="stylesheet" href="assets/css/guide.css">
+</head>
+<body>
+<a class="skip" href="#main">ข้ามไปเนื้อหา</a>
+<header data-nav></header>
+<main id="main">
+
+  <section class="hero">
+    <div class="wrap hero__in">
+      <div>
+        <p class="eyebrow">คู่มือระบบของผม · TJR-M1 + bias</p>
+        <h1>ดู bias จาก TF ใหญ่ รอ sweep ตอนเปิด แล้วเข้า M1 หลัง MSS</h1>
+        <p class="lead">เปิดอ่านก่อนเทรด หรือตอนห่างไปนานแล้วลืม ทุกอย่างอยู่หน้านี้: เช็กลิสต์ กฎ 5 ข้อ และ 5 ขั้นพร้อมกราฟทีละสเต็ป</p>
+        <div class="hero__cta">
+          <a class="btn" href="#check">เช็กลิสต์ก่อนกด</a>
+          <a class="btn btn--ghost" href="practice.html">วอร์มอัพ 5 ข้อ</a>
+        </div>
+      </div>
+      <dl class="stats" aria-label="ผลที่ผ่านมา">
+        <div><dt>แบ็กเทสต์ 18 ไม้</dt><dd>56%</dd><span>≈ +18R</span></div>
+        <div><dt>ไม้ที่ทำตามกฎ</dt><dd>7W 1L</dd><span>ผิดกฎ: 2W 1BE 7L</span></div>
+        <div><dt>forward test NY</dt><dd>3 / 3</dd><span>ไม่แตะ SL สักไม้</span></div>
+        <div><dt>ช่วงที่ชนะบ่อยสุด</dt><dd class="dd--sm">09:35–10:00</dd><span>ET · 21:35–22:00 ไทย (หน้าหนาว)</span></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" id="check">
+    <div class="wrap two">
+      <div>
+        <p class="eyebrow">ก่อนกดทุกครั้ง</p>
+        <h2>เช็กลิสต์ 6 ข้อ</h2>
+        <p class="muted">ติ๊กครบทุกข้อถึงกด ขาดข้อไหน = ไม่เข้า ติ๊กจะล้างเองทุกวันใหม่</p>
+        <p class="check__state" data-check-state aria-live="polite"></p>
+        <button type="button" class="btn btn--ghost" data-check-reset>ล้างติ๊ก</button>
+      </div>
+      <ul class="check" data-check></ul>
+    </div>
+  </section>
+
+  <section class="section" id="rules">
+    <div class="wrap">
+      <p class="eyebrow">ห้ามละเมิด</p>
+      <h2>กฎ 5 ข้อ</h2>
+      <p class="muted">ไม้แพ้ในแบ็กเทสต์เกือบทั้งหมดมาจากผิดข้อใดข้อหนึ่งในนี้ ไม่ใช่เพราะเทคนิคผิด</p>
+      <ol class="rules" data-rules></ol>
+    </div>
+  </section>
+
+  <section class="section" id="steps">
+    <div class="wrap">
+      <p class="eyebrow">ระบบ 5 ขั้น</p>
+      <h2>Storyline → bias → โซน → เข้า → ออก</h2>
+      <ol class="flow" aria-label="ลำดับขั้น">
+        <li><a href="#s0"><b>0</b>Storyline</a></li>
+        <li><a href="#s1"><b>1</b>Bias</a></li>
+        <li><a href="#s2"><b>2</b>เลือกโซน</a></li>
+        <li><a href="#s3"><b>3</b>เข้า</a></li>
+        <li><a href="#s4"><b>4</b>ออก</a></li>
+      </ol>
+    </div>
+
+    <article class="wrap step" id="s0">
+      <header class="step__head"><span class="step__n">0</span><div><h3>Storyline: ราคาแตะอะไรบน TF ใหญ่ แล้วไปไหนต่อ</h3>
+        <p class="step__src"><span data-badge-mine></span></p></div></header>
+      <div class="step__text">
+        <p>ก่อนดู bias ถาม 3 ข้อบน Daily / H4 / H1:</p>
+        <ol>
+          <li><b>ราคาเพิ่งแตะอะไร?</b> FVG, IFVG, แนวรับแนวต้าน (RS) หรือ liquidity ที่ค้าง จดว่าเป็นโซนของ TF ไหน</li>
+          <li><b>แตะแล้วโครงสร้างเบรกไหม?</b> ทิศของการเบรก = bias</li>
+          <li><b>ไปไหนต่อ?</b> หาโซนของ TF เดียวกันในทิศนั้น เป็นเป้าใหญ่</li>
+        </ol>
+        <p class="key">หลักข้อเดียว: <b>ราคาเริ่มวิ่งจากโซนของ TF ไหน มักไปหยุดที่โซนของ TF เดียวกัน</b> (Daily to Daily)</p>
+        <p class="muted">เทรดไปหา liquidity ที่ยังไม่โดนกิน ตรงกับหลักของ TJR <span data-chip="liq"></span></p>
+      </div>
+      <div class="step__chart" data-guide="storyline"></div>
+    </article>
+
+    <article class="wrap step" id="s1">
+      <header class="step__head"><span class="step__n">1</span><div><h3>Bias: โครงสร้าง H1 / H4 + เทรนไลน์</h3>
+        <p class="step__src"><span data-badge-mine></span></p></div></header>
+      <div class="step__text">
+        <p>High ต่ำลง low ต่ำลง = ขาลง, high สูงขึ้น low สูงขึ้น = ขาขึ้น ลากเทรนไลน์ยืนยัน แล้ว<b>เขียน bias ไว้ก่อนเปิดตลาด</b> วันนั้นเทรดฝั่งเดียว</p>
+        <p class="warn">เทรนไลน์กับโครงสร้างบอกคนละทาง หรือ H1 บีบเป็นสามเหลี่ยม = ไม่เทรด</p>
+      </div>
+      <div class="step__chart" data-guide="bias"></div>
+    </article>
+
+    <article class="wrap step" id="s2">
+      <header class="step__head"><span class="step__n">2</span><div><h3>เลือกโซน: ฝั่งถูก + โซนซ้อนกัน</h3>
+        <p class="step__src"><span data-badge-mine></span> EQ 0.5 <span data-chip="eq"></span></p></div></header>
+      <div class="step__text">
+        <ol>
+          <li>กางฟิโบขาที่วิ่ง: <b>Sell เฉพาะ premium</b> (เหนือ 0.5), <b>Buy เฉพาะ discount</b> (ใต้ 0.5)</li>
+          <li>โซนซ้อนหลายชั้น: ขึ้นไปดู TF ใหญ่ 1 ขั้น มาร์คแนวรับแนวต้าน</li>
+          <li>ลงมา TF เล็ก ถ้าเส้นตรงกับโซนเล็ก (QM, แนวย่อย) = โซนใช้ได้</li>
+          <li>ตอนเข้าจริงใช้แบบย่อ: <b>IFVG ซ้อน FVG = เข้าได้</b></li>
+        </ol>
+        <p class="muted">fib 0.618 / 0.786 <span data-badge-none></span></p>
+      </div>
+      <div class="step__chart" data-guide="zone"></div>
+    </article>
+
+    <article class="wrap step" id="s3">
+      <header class="step__head"><span class="step__n">3</span><div><h3>เข้า: sweep → MSS → FVG / IFVG (M1, 09:30–10:30 ET)</h3>
+        <p class="step__src">รอการหลอกตอนเปิดจบก่อน <span data-chip="wait"></span> · ตัดที่ 10:30 <span data-chip="cut"></span></p></div></header>
+      <div class="step__text">
+        <ol>
+          <li>รอราคา<b>กวาด</b> high / low ของ session (Asia, London, NY, เมื่อวาน) ตอนเปิด</li>
+          <li>M1 <b>MSS</b>: หลัง sweep ราคาเบรก swing ล่าสุดกลับอีกทาง (SMC: BOS แล้ว CHoCH)</li>
+          <li>เข้าที่ <b>FVG</b> ที่ขา MSS ทิ้งไว้ หรือ <b>IFVG</b></li>
+          <li>SL หลัง high / low ที่กวาด ขนาดเท่าเดิมทุกไม้ <span data-chip="size"></span></li>
+        </ol>
+        <p class="key">เบรกที่นับ = <b>sweep ก่อน แล้วค่อยเบรก</b> เบรก high รองเฉยๆ ไม่นับ <span data-chip="minor"></span></p>
+        <p class="muted">ต่างจาก TJR: ผมไม่รอ M5 ใช้ M1 MSS แล้วเข้าเลย <span data-badge-mine></span> (ของ TJR: M5 เบรก → ย่อ EQ / FVG → M1 กลับตัว <span data-chip="tjr1"></span> <span data-chip="tjr2"></span>)</p>
+      </div>
+      <div class="step__chart" data-guide="G1"></div>
+    </article>
+
+    <article class="wrap step step--text" id="s4">
+      <header class="step__head"><span class="step__n">4</span><div><h3>ออก: TP ที่ liquidity ชั้นถัดไป แล้วห้ามแตะ</h3>
+        <p class="step__src"><span data-chip="liq"></span></p></div></header>
+      <div class="grid grid--3">
+        <div class="card card--ok"><h4>TP1</h4><p>high / low ของ session ที่ใกล้ที่สุด เช่น London Low ปิดบางส่วนตรงนี้</p></div>
+        <div class="card card--ok"><h4>TP2</h4><p>liquidity ชั้นถัดไป เช่น Asian Low หรือ swing point ของ H1 พอโดนกวาด แรงหมด ราคามักเด้งกลับ</p></div>
+        <div class="card card--bad"><h4>ห้ามแตะระหว่างไม้</h4><p>ตั้ง SL / TP ตอนกด แล้วปล่อย ไม้จริง 12/14 ราคาไปถึง TP แต่แพ้เพราะเพิ่มล็อตกับขยับ SL</p></div>
+      </div>
+      <p class="more"><a href="scenarios.html#M1">ดูกราฟ: ราคาแกว่งเข้าใกล้ SL แล้วไป TP →</a> · <a href="scenarios.html#M2">TP1 / TP2 ที่ liquidity →</a></p>
+    </article>
+  </section>
+
+  <section class="section" id="time">
+    <div class="wrap two">
+      <div>
+        <p class="eyebrow">เวลาเข้า (18 ไม้แบ็กเทสต์)</p>
+        <h2>เข้า 09:35–10:00 ET ได้ผลดีสุด</h2>
+        <p class="muted">ไม้แพ้ 3 ไม้ในช่วงนี้ ผิดกฎทั้งหมด หลัง 10:30 ปิดชาร์ต</p>
+      </div>
+      <table class="tbl">
+        <thead><tr><th>ช่วง (ET)</th><th>ไทย (หน้าหนาว)</th><th>ผล</th><th>R</th></tr></thead>
+        <tbody>
+          <tr class="is-ok"><td>09:35–10:00</td><td>21:35–22:00</td><td>6W 3L</td><td>≈ +15.2R</td></tr>
+          <tr><td>10:10–10:30</td><td>22:10–22:30</td><td>1W 2L</td><td>≈ +1.8R</td></tr>
+          <tr class="is-bad"><td>หลัง 10:30</td><td>หลัง 22:30</td><td>2W 1BE 3L</td><td>≈ +0.5R</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" id="habits">
+    <div class="wrap">
+      <p class="eyebrow">ข้อพลาดประจำของผม</p>
+      <h2>สองเรื่องที่ต้องแก้ ไม่ใช่เทคนิค</h2>
+      <div class="grid grid--2">
+        <div class="card card--bad"><h4>ยุ่งกับ SL / ขนาดระหว่างไม้</h4><p>เกิด 3 ครั้ง: 5/12 (2 ล็อต), 4/27 (ไม่มี stop), 12/14 ไม้จริง (เพิ่มล็อต ขยับ SL) ทั้งที่ forward test ปล่อยไว้แล้วชนะทุกไม้</p></div>
+        <div class="card card--bad"><h4>กดสวน bias ที่เขียนไว้</h4><p>4/16, 4/23 อ่าน bias ผิด หรือเห็น setup M1 สวยแล้วลืมฝั่งที่เขียนไว้ ถ้าขัดกัน ฝั่งที่เขียนไว้ชนะเสมอ</p></div>
+      </div>
+      <div class="next">
+        <a class="card next__card" href="scenarios.html"><b>คลังสถานการณ์ →</b><span>ทุกแบบที่เคยเจอ ควรเข้า / ไม่ควรเข้า / ระหว่างถือไม้ / London</span></a>
+        <a class="card next__card" href="practice.html"><b>ฝึกตัดสินใจ →</b><span>กราฟหยุดตรงจุดตัดสินใจ ตอบก่อนแล้วค่อยเฉลย วอร์มอัพก่อนเทรด</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="foot"><div class="wrap">บันทึกฝึกของตัวเอง ไม่ใช่คำแนะนำการลงทุน · กราฟจำลองเพื่ออธิบาย ไม่ใช่ราคาจริง · ป้าย "วิธีของผม" = ไม่ได้มาจากคลิป TJR</div></footer>
+
+<script src="assets/js/core/ns.js"></script>
+<script src="assets/js/core/rng.js"></script>
+<script src="assets/js/core/sessions.js"></script>
+<script src="assets/js/core/gen.js"></script>
+<script src="assets/js/core/build.js"></script>
+<script src="assets/js/chart/scale.js"></script>
+<script src="assets/js/chart/render.js"></script>
+<script src="assets/js/chart/overlays.js"></script>
+<script src="assets/js/chart/chart.js"></script>
+<script src="assets/js/core/ui.js"></script>
+<script src="assets/js/data/go.js"></script>
+<script src="assets/js/data/guide.js"></script>
+<script src="assets/js/pages/guide.js"></script>
+</body>
+</html>

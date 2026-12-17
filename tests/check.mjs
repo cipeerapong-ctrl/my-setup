@@ -57,6 +57,10 @@ for (const s of scns) {
   if (!built.verdict || typeof built.verdict.ok !== 'boolean') errs.push(`${s.id}: verdict {ok, text} missing`);
 }
 
+for (const [k, g] of Object.entries(TJR.guideCharts || {})) {
+  try { checkBuilt('guide ' + k, g.build()); } catch (e) { errs.push(`guide ${k}: build() threw ${e.message}`); }
+}
+
 const drills = (TJR.drills && TJR.drills.list && TJR.drills.list()) || [];
 for (const d of drills) {
   let built; try { built = d.build(); } catch (e) { errs.push(`drill ${d.id}: build() threw ${e.message}`); continue; }
