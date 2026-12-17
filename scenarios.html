@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>คลังสถานการณ์ · My Setup</title>
+<meta name="description" content="ทุกสถานการณ์ที่เจอในระบบ TJR-M1 + bias: ควรเข้า ไม่ควรเข้า ระหว่างถือไม้ และ London ทดลอง พร้อมกราฟทีละสเต็ปและไม้จริง">
+<meta name="theme-color" content="#0d1014">
+<link rel="icon" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400..700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/app.css">
+<link rel="stylesheet" href="assets/css/scenarios.css">
+</head>
+<body>
+<a class="skip" href="#main">ข้ามไปเนื้อหา</a>
+<header data-nav></header>
+<main id="main">
+  <section class="wrap sc-head">
+    <p class="eyebrow">คลังสถานการณ์</p>
+    <h1>ทุกแบบที่เคยเจอ ดูทีละสเต็ป</h1>
+    <p class="lead">กดสถานการณ์ แล้วกด "สเต็ปต่อไป" ให้กราฟเดินทีละจังหวะ แต่ละแบบมีภาพไม้จริงของผมประกอบ</p>
+    <div class="sc-tabs" role="tablist" aria-label="กลุ่ม" data-tabs></div>
+  </section>
+  <section class="wrap sc-body">
+    <aside class="sc-list" data-list aria-label="รายการสถานการณ์"></aside>
+    <article class="sc-detail" data-detail aria-live="polite"></article>
+  </section>
+</main>
+<footer class="foot"><div class="wrap">บันทึกฝึกของตัวเอง ไม่ใช่คำแนะนำการลงทุน · กราฟจำลองเพื่ออธิบาย ไม่ใช่ราคาจริง</div></footer>
+<dialog class="lightbox" data-lightbox><form method="dialog"><button class="btn btn--ghost lb-close" aria-label="ปิด">✕</button></form><img alt=""><p></p></dialog>
+
+<script src="assets/js/core/ns.js"></script>
+<script src="assets/js/core/rng.js"></script>
+<script src="assets/js/core/sessions.js"></script>
+<script src="assets/js/core/gen.js"></script>
+<script src="assets/js/core/build.js"></script>
+<script src="assets/js/chart/scale.js"></script>
+<script src="assets/js/chart/render.js"></script>
+<script src="assets/js/chart/overlays.js"></script>
+<script src="assets/js/chart/chart.js"></script>
+<script src="assets/js/core/ui.js"></script>
+<script src="assets/js/data/go.js"></script>
+<script src="assets/js/data/nogo.js"></script>
+<script src="assets/js/data/manage.js"></script>
+<script src="assets/js/pages/scenarios.js"></script>
+</body>
+</html>
