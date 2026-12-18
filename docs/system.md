@@ -40,7 +40,7 @@ Write one line per trade: "เริ่มจาก [โซน + TF] → เป�
 **ขั้น 1 · Bias** — H1/H4 structure + trendline. Unclear (trendlines disagree / H1 triangle) → no trade.
 Bias = direction of the break that came after price touched the big-TF zone.
 
-**ขั้น 2 · เลือกโซน (วิธีของผม)** when several zones stack:
+**ขั้น 2 · เลือกโซน (วิธีของผม)** only when several zones stack. **A single FVG needs no fib: enter it** (owner, 2026-12-18 real trade).
 1. Fib the leg: Sell only in premium (above 0.5), Buy only in discount (below 0.5). 0.5 = EQ (TJR chip #1 29:58).
 2. Go up one TF, mark the support/resistance.
 3. Drop to the small TF: if the marked line lines up with a small zone (QM, minor S/R) → the zone is good.
@@ -48,6 +48,8 @@ Bias = direction of the break that came after price touched the big-TF zone.
 
 **ขั้น 3 · เข้า** (NY open, 09:30–10:30 ET; best window 09:35–10:00 ET):
 1. Wait for the **sweep** of a session high/low (Asia High/Low, London High/Low, NY High/Low, previous day) at the open.
+   วิธีของผม: any minor high/low formed during the London session also counts; swept then turning = valid
+   (backtest 5/26 Buy, real 12/18 Buy).
 2. M1 **MSS** (ICT) = BOS then CHoCH (SMC): after the sweep, price breaks the last swing the other way.
 3. Enter at the **FVG** the MSS leg left, or the **IFVG** (an FVG the other way that got broken through).
 4. SL above the sweep high (Sell) / below the sweep low (Buy). Fixed size every trade.
@@ -69,7 +71,7 @@ the order is placed, then **do not touch them** until the trade ends.
 ## Pre-trade checklist (ติ๊กก่อนกด)
 - [ ] ขั้น 0 storyline: แตะโซนอะไร TF ไหน → เป้าโซน TF เดียวกัน
 - [ ] ขั้น 1 bias ชัด ฝั่งเดียว เขียนไว้แล้ว
-- [ ] ขั้น 2 อยู่ฝั่งถูก (Sell = premium, Buy = discount)
+- [ ] ขั้น 2 อยู่ฝั่งถูก (Sell = premium, Buy = discount) ถ้ามีหลายโซนซ้อน · FVG ที่เดียวข้ามได้
 - [ ] ขั้น 3 มี sweep แล้วค่อย MSS ตอนนี้ยังไม่เกิน 10:30 ET
 - [ ] ขั้น 3 จุดเข้า FVG / IFVG, SL หลัง sweep, ขนาดเท่าเดิม
 - [ ] ขั้น 4 TP1 / TP2 ที่ liquidity ตั้งแล้วห้ามแตะ
@@ -134,7 +136,8 @@ Real-trade images live in `assets/img/trades/` (names below). Groups: `go` ค�
   Rule-following trades 7W 1L; rule-broken trades 2W 1BE 7L.
 - Entry time: 09:35–10:00 ET 6W 3L ≈ +15.2R (all 3 losses broke a rule); 10:10–10:30 1W 2L ≈ +1.8R; after 10:30 2W 1BE 3L ≈ +0.5R.
 - Forward test (NY): 3 trades, 3 wins (12/15, 12/16 ×2), none touched SL/size. London: 1 trade, experimental.
-- Real: 1 trade (12/14) lost by adding lots / moving SL; plan alone would have been ≈ +4.6R.
+- Real: 2 trades, 1W 1L. 12/14 lost by adding lots / moving SL (plan alone ≈ +4.6R); 12/18 Buy NAS100 won ≈ +5R
+  (+20 USD, 0.2 lot), plan followed, TP hit in 9 minutes.
 - Habit fixes: never touch SL/size mid-trade; never trade against the written bias.
 
 ## Time
