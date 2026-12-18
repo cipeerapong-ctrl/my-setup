@@ -334,8 +334,8 @@
   // ---------------------------------------------------------------- N5
   TJR.lib.add({
     id: 'N5', group: 'nogo', side: 'sell', mine: true,
-    title: 'ผิดฝั่ง: Sell ใน discount',
-    short: 'bias ลง แต่ราคาลงมาอยู่ใต้ 0.5 ของขาแล้ว (discount) ไปกด Sell ที่ก้นขา ราคาเด้งกลับโดน SL',
+    title: 'ผิดฝั่ง: 2 โซนซ้อน เลือก Sell ใน discount',
+    short: 'bias ลง ขาลงทิ้ง FVG ไว้ข้างบน (premium) แล้วก้นขามี FVG ใหม่ (discount) มี 2 โซนต้องกาง fib เลือก ไปกด Sell ที่ก้นขา ราคาเด้งกลับโดน SL',
     rules: [],
     chips: [CHIP.eq],
     trades: [],
@@ -351,6 +351,9 @@
       b.flow(4, 26056, { min: 26052, max: 26080 });
       var legLo = b.low(26050);                             // end of the leg (1)
       var HI = b.get(legHi).h, LO = b.get(legLo).l, EQ = rt((HI + LO) / 2);
+      // the leg's own bear FVG above EQ: the premium zone the right Sell waits for
+      var upper = b.fvgs(legHi, legLo, 'bear').filter(function (g) { return g.low > EQ; })
+        .sort(function (x, y) { return x.low - y.low; })[0];
       b.flow(2, 26064, { max: 26068, min: LO + 4 });
       var minorLow = b.low(26060);
       b.flow(2, 26070, { max: 26074, min: 26060 });
@@ -375,8 +378,9 @@
       var overlays = [
         { type: 'band', from: 30, to: end, label: 'NY 09:30' },
         { type: 'eq', from: legHi, to: legLo, low: LO, high: HI, dir: 'down', appearAt: legLo + 1 },
+        { type: 'fvg', from: upper.from, to: upper.to, low: upper.low, high: upper.high, dir: 'bear', state: 'open', label: 'FVG บน (premium)' },
         { type: 'bos', price: b.get(minorLow).l, from: minorLow, at: mss, dir: 'down', text: 'MSS' },
-        { type: 'fvg', from: gap.from, to: gap.to, low: gap.low, high: gap.high, dir: 'bear', state: 'open', endAt: hit, label: 'FVG' },
+        { type: 'fvg', from: gap.from, to: gap.to, low: gap.low, high: gap.high, dir: 'bear', state: 'open', endAt: hit, label: 'FVG ล่าง' },
         { type: 'level', price: entryPx, from: entry, to: hit, kind: 'entry', label: 'Sell', appearAt: entry },
         { type: 'level', price: sl, from: entry, to: hit, kind: 'sl', label: 'SL', appearAt: entry },
         { type: 'level', price: tp, from: entry, to: hit, kind: 'tp', label: 'TP', appearAt: entry },
@@ -386,18 +390,18 @@
         { at: pre, title: 'ก่อนเปิด: bias = Sell',
           text: 'H1 ขาลง วันนี้หา Sell อย่างเดียว' },
         { at: legLo + 1, title: 'ราคาร่วงลงมาทั้งขา',
-          text: 'ตอนเปิดราคาลงแรงจาก high ถึง low กาง fib ขานี้: เหนือ 0.5 = premium ใต้ 0.5 = discount Sell ได้แค่ใน premium' },
+          text: 'ตอนเปิดราคาลงแรงจาก high ถึง low ขานี้ทิ้ง FVG ไว้ช่วงบน (เหนือ 0.5 = premium) จดไว้เป็นโซน Sell ที่ 1' },
         { at: mss, title: 'ก้นขามี MSS ลงเล็กๆ', tone: 'warn',
-          text: 'ราคาเด้งนิดเดียวแล้วหลุด low ย่อยลงมา ทิ้ง FVG ดูเหมือนจะลงต่อ น่ากด Sell ตาม' },
+          text: 'ราคาเด้งนิดเดียวแล้วหลุด low ย่อยลงมา ทิ้ง FVG ใหม่ที่ก้นขา ตอนนี้มีโซน Sell 2 ที่ = โซนซ้อน ต้องกาง fib เลือก' },
         { at: entry, title: 'ไม่เข้า: ราคาอยู่ใน discount', tone: 'bad',
-          text: 'ตรงนี้อยู่ใต้ 0.5 ของขา = discount Sell ที่ก้นขาคือขายถูก ผิดขั้น 2 (Sell เฉพาะ premium)' },
+          text: 'กาง fib แล้ว FVG ล่างอยู่ใต้ 0.5 = discount Sell ที่ก้นขาคือขายถูก ผิดขั้น 2 (มีหลายโซน Sell เฉพาะโซนใน premium) ถ้ามี FVG ที่เดียวจะไม่ต้องกาง fib' },
         { at: hit, title: 'เด้งกลับแรง โดน SL', tone: 'bad',
           text: 'ราคากวาด low ก้นขาแล้วพุ่งกลับขึ้นไป ทะลุ SL ไม้ Sell นี้แพ้' },
         { at: end, title: 'ขึ้นไปถึง premium ค่อยลง', tone: 'warn',
-          text: 'ราคาขึ้นไปเหนือ 0.5 ก่อนแล้วค่อยลงต่อ ฝั่ง Sell ต้องรอให้ราคาขึ้นมาอยู่ใน premium แบบนี้' }
+          text: 'ราคาขึ้นไปแตะ FVG บนใน premium ก่อนแล้วค่อยลงต่อ โซนที่ถูกคือ FVG บน ต้องรอราคาขึ้นไปหามัน' }
       ];
       return { data: b.data(), overlays: overlays, steps: steps,
-               verdict: { ok: false, text: 'ไม่เข้า: bias ลงแต่ราคาอยู่ใน discount → Sell ผิดฝั่ง (ขั้น 2)' } };
+               verdict: { ok: false, text: 'ไม่เข้า: มี 2 โซนซ้อน FVG ที่เลือกอยู่ใน discount → Sell ผิดฝั่ง (ขั้น 2) รอ FVG บนใน premium' } };
     }
   });
 

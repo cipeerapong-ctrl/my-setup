@@ -652,7 +652,7 @@
 
   // D10 — N5: bias down but price sits in discount (below 0.5 of the leg); a Sell at the bottom bounces into the stop
   add({
-    id: 'D10', title: 'ผิดฝั่ง: Sell ใน discount',
+    id: 'D10', title: 'ผิดฝั่ง: 2 โซนซ้อน Sell ใน discount',
     build: function () {
       var b = TJR.build({ price: 26080, time: '09:00', tf: 1, seed: 51, u: 4 });
       var H = 26100, L = 25984;
@@ -672,6 +672,10 @@
       var gaps = b.fvgs(imp - 1, b.last(), 'bear');
       var gap = gaps[0];
       b.flow(2, gap.low - 3, { max: gap.low - 1 });
+      var EQ = rt((H + L) / 2);
+      // the leg's own bear FVG above EQ: zone 1, in premium
+      var upper = b.fvgs(hi, lo, 'bear').filter(function (g) { return g.low > EQ; })
+        .sort(function (x, y) { return x.low - y.low; })[0];
       var px = mid(gap);
       var entry = b.candle(null, px + 1, b.close() - 2, px - 3);
       var sl = rt(b.get(sweep).h + 3);
@@ -682,11 +686,13 @@
       b.range(8, 26038, 26058);
       var end = b.last(), mss = closePast(b, swingLow + 2, b.get(swingLow).l, 'down');
       return {
-        context: 'H1 ขาลง · bias = Sell · ขาลงล่าสุดบนกราฟ: จาก high ' + TJR.util.fmtPrice(H) + ' ถึง low ' + TJR.util.fmtPrice(L),
+        context: 'H1 ขาลง · bias = Sell · ขาลงล่าสุด: high ' + TJR.util.fmtPrice(H) + ' ถึง low ' + TJR.util.fmtPrice(L) + ' · มีโซน Sell 2 ที่: FVG บน กับ FVG ล่าง',
         data: b.data(), stop: stop,
         overlays: [
           { type: 'band', from: 30, to: end, label: 'NY 09:30' },
-          { type: 'level', price: minorH, from: lo + 2, to: sweep, kind: 'liq', state: 'swept', label: 'high ย่อย' }
+          { type: 'level', price: minorH, from: lo + 2, to: sweep, kind: 'liq', state: 'swept', label: 'high ย่อย' },
+          fvg(upper, 'open', null, 'FVG บน'),
+          fvg(gap, 'disrespected', closePast(b, entry + 1, gap.high, 'up'), 'FVG ล่าง')
         ],
         questions: [
           { q: 'ราคาตอนนี้อยู่ส่วนไหนของขาลง?', options: [
@@ -694,17 +700,16 @@
             opt('premium: สูงกว่า 0.5', false, 'กลางขาอยู่ราว ' + TJR.util.fmtPrice(rt((H + L) / 2)) + ' ราคาตอนนี้ต่ำกว่านั้นมาก'),
             opt('ตรง 0.5 พอดี', false, 'ราคาอยู่ใกล้ก้นขา ห่างจาก 0.5 เยอะ')
           ] },
-          { q: 'กวาด high ย่อย + MSS ลงแบบนี้ Sell ไหม?', options: [
-            opt('ไม่ Sell: Sell ได้เฉพาะใน premium (เหนือ 0.5)', true, 'ขั้น 2: Sell = premium, Buy = discount Sell ที่ก้นขามักเด้งกลับโดน SL'),
-            opt('Sell เพราะตรง bias และมี sweep', false, 'ทิศถูก แต่อยู่ผิดฝั่งของขา (discount)'),
-            opt('Buy แทน เพราะอยู่ discount', false, 'สวน bias Sell (กฎ 2)')
+          { q: 'มี FVG 2 ที่ ควร Sell ที่ไหน?', options: [
+            opt('FVG บน: รอราคาขึ้นไปใน premium ก่อน', true, 'ขั้น 2: มีหลายโซน ให้กาง fib Sell เฉพาะโซนที่อยู่เหนือ 0.5'),
+            opt('FVG ล่างตรงนี้ เพราะเพิ่งกวาด + MSS', false, 'ทิศถูก แต่ FVG ล่างอยู่ใต้ 0.5 (discount) Sell ที่ก้นขามักเด้งกลับโดน SL'),
+            opt('Buy ที่ FVG ล่าง เพราะอยู่ discount', false, 'สวน bias Sell (กฎ 2)')
           ] }
         ],
         reveal: [{ type: 'eq', from: hi, to: lo, low: L, high: H, dir: 'down' }].concat(sweepMark(b, sweep, 'up'), [
-          { type: 'bos', price: b.get(swingLow).l, from: swingLow, at: mss, dir: 'down', text: 'MSS' },
-          fvg(gap, 'disrespected', closePast(b, entry + 1, gap.high, 'up'))
+          { type: 'bos', price: b.get(swingLow).l, from: swingLow, at: mss, dir: 'down', text: 'MSS' }
         ], ifEntered(b, entry, end, px, sl, hit, 'Sell')),
-        explain: 'bias ลงก็จริง แต่ราคาอยู่ใต้ 0.5 ของขา (discount) Sell ที่ก้นขาแล้วราคาเด้งกลับขึ้นไปโดน SL Sell ให้รอราคาขึ้นไปใน premium ก่อน',
+        explain: 'มี FVG 2 ที่ซ้อนกันในขาลง เลยต้องกาง fib FVG ล่างอยู่ใต้ 0.5 (discount) Sell ตรงนั้นแล้วราคาเด้งกลับขึ้นไปโดน SL และแตะ FVG บนใน premium ถ้ามี FVG ที่เดียวไม่ต้องกาง fib',
         rule: 0, topic: 'ขั้น 2 premium / discount', chips: [CHIP.eq], mine: true, verdict: 'ไม่เข้า'
       };
     }

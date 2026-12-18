@@ -109,8 +109,9 @@ Real-trade images live in `assets/img/trades/` (names below). Groups: `go` ค�
 - **N3 เบรก high รอง ไม่มี sweep** — ราคาเบรก minor high ขึ้นไปเฉยๆ โดยไม่มีการกวาด low ก่อน → ไม่นับ (กฎ 3).
   Owner wrote on charts "Break H รอง" (5/18) and "เบรคแต่ H รอง" (4/27, `bt-2026-04-27-buy-7.png`).
 - **N4 เลย 10:30 ET** — setup เกิด 10:45 สวยแค่ไหนก็ปิดชาร์ต (กฎ 4). 5/18 entries at 10:53 / 11:43 lost.
-- **N5 ผิดฝั่ง premium/discount** — bias ลง แต่ราคาอยู่ใต้ 0.5 ของขา (discount) แล้วกด Sell ที่ก้นขา → เด้งกลับโดน SL.
-  วิธีของผม + EQ chip.
+- **N5 ผิดฝั่ง premium/discount (2 โซนซ้อน)** — bias ลง ขาลงทิ้ง FVG ไว้ช่วงบน (premium) แล้วก้นขามี FVG ใหม่ (discount).
+  มี 2 โซน → กาง fib → Sell ได้แค่ FVG บน. กด Sell ที่ FVG ล่าง → เด้งกลับโดน SL แล้วแตะ FVG บนก่อนลง.
+  (FVG ที่เดียวไม่ต้องกาง fib.) วิธีของผม + EQ chip. Drill D10 is the same lesson.
 - **N6 Buy เหนือเทรนไลน์พอดี** — กด Buy ตอนราคาแตะเทรนไลน์ ยังไม่กวาด low ใต้เส้น → โดนลากลงไปกวาดก่อน (main 42:00).
   Trade: 5/18.
 - **N7 กลับฝั่งแก้มือ** — แพ้ไม้แรกฝั่ง Buy แล้วกลับไปกด Sell ทันทีวันเดียวกัน. Trades: 4/21 Buy loss
